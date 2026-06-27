@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.hospital.qms.controller.MainController"
+            styleClass="root-pane">
+
+    <!-- ── Top bar ── -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="20">
+            <padding><Insets top="12" right="24" bottom="12" left="24"/></padding>
+            <Label text="🏥 Hospital Queue Management System" styleClass="app-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="clockLabel" styleClass="clock-label"/>
+        </HBox>
+    </top>
+
+    <!-- ── Tab pane ── -->
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+
+            <!-- ════ TAB 1: Registration ════ -->
+            <Tab text="📋  Patient Registration" fx:id="registrationTab">
+                <ScrollPane fitToWidth="true">
+                    <VBox spacing="24" styleClass="tab-content">
+                        <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+                        <Label text="Issue Queue Ticket" styleClass="section-title"/>
+
+                        <GridPane hgap="20" vgap="16" styleClass="form-grid">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="160" maxWidth="160"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="Patient Name *" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="patientNameField" promptText="Full name" styleClass="form-input"
+                                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Phone Number" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="patientPhoneField" promptText="e.g. 0712345678" styleClass="form-input"
+                                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Department *" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="departmentCombo" promptText="Select department"
+                                      styleClass="form-input" maxWidth="Infinity"
+                                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Priority *" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="priorityCombo" promptText="Select priority"
+                                      styleClass="form-input" maxWidth="Infinity"
+                                      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <HBox spacing="16">
+                            <Button text="🎫  Issue Ticket" fx:id="issueBtn" styleClass="btn-primary"
+                                    onAction="#onIssueTicket"/>
+                            <Button text="🔄  Clear Form" styleClass="btn-secondary"
+                                    onAction="#onClearForm"/>
+                        </HBox>
+
+                        <!-- Ticket preview box -->
+                        <VBox fx:id="ticketBox" styleClass="ticket-box" spacing="6" visible="false">
+                            <Label text="✅  Ticket Issued!" styleClass="ticket-header"/>
+                            <Label fx:id="ticketNumberLabel" styleClass="ticket-number"/>
+                            <Label fx:id="ticketDetailsLabel" styleClass="ticket-details"/>
+                            <Label fx:id="ticketPositionLabel" styleClass="ticket-position"/>
+                        </VBox>
+
+                        <Separator/>
+                        <Label text="Today's Queue Summary" styleClass="section-title"/>
+
+                        <HBox spacing="20">
+                            <VBox styleClass="stat-card stat-waiting" alignment="CENTER" spacing="4">
+                                <Label fx:id="waitingCount" text="0" styleClass="stat-number"/>
+                                <Label text="Waiting" styleClass="stat-label"/>
+                            </VBox>
+                            <VBox styleClass="stat-card stat-serving" alignment="CENTER" spacing="4">
+                                <Label fx:id="servingCount" text="0" styleClass="stat-number"/>
+                                <Label text="Being Served" styleClass="stat-label"/>
+                            </VBox>
+                            <VBox styleClass="stat-card stat-served" alignment="CENTER" spacing="4">
+                                <Label fx:id="servedCount" text="0" styleClass="stat-number"/>
+                                <Label text="Served" styleClass="stat-label"/>
+                            </VBox>
+                        </HBox>
+
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ════ TAB 2: Display Board ════ -->
+            <Tab text="📺  Queue Display" fx:id="displayTab">
+                <VBox spacing="16" styleClass="tab-content">
+                    <padding><Insets top="24" right="30" bottom="24" left="30"/></padding>
+
+                    <!-- Now serving panel -->
+                    <Label text="🔔  NOW SERVING" styleClass="display-section-title"/>
+                    <TableView fx:id="servingTable" styleClass="display-table" prefHeight="180">
+                        <columns>
+                            <TableColumn fx:id="srvCounterCol"  text="Counter" prefWidth="120"/>
+                            <TableColumn fx:id="srvTicketCol"   text="Ticket No." prefWidth="140"/>
+                            <TableColumn fx:id="srvPatientCol"  text="Patient" prefWidth="220"/>
+                            <TableColumn fx:id="srvDeptCol"     text="Department" prefWidth="220"/>
+                            <TableColumn fx:id="srvPriorityCol" text="Priority" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+
+                    <Separator/>
+                    <Label text="⏳  WAITING QUEUE" styleClass="display-section-title"/>
+                    <TableView fx:id="waitingTable" styleClass="display-table" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="wTicketCol"    text="Ticket No." prefWidth="140"/>
+                            <TableColumn fx:id="wPatientCol"   text="Patient Name" prefWidth="220"/>
+                            <TableColumn fx:id="wDeptCol"      text="Department" prefWidth="200"/>
+                            <TableColumn fx:id="wPriorityCol"  text="Priority" prefWidth="120"/>
+                            <TableColumn fx:id="wIssuedCol"    text="Issued At" prefWidth="160"/>
+                            <TableColumn fx:id="wPositionCol"  text="Position" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- ════ TAB 3: Admin / Counter ════ -->
+            <Tab text="🖥️  Admin / Counter" fx:id="adminTab">
+                <VBox spacing="20" styleClass="tab-content">
+                    <padding><Insets top="24" right="30" bottom="24" left="30"/></padding>
+
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <Label text="Counter Number:" styleClass="form-label"/>
+                        <Spinner fx:id="counterSpinner" min="1" max="20" initialValue="1"
+                                 styleClass="form-input" prefWidth="80"/>
+                        <Button text="📣  Call Next Patient" styleClass="btn-primary"
+                                onAction="#onCallNext"/>
+                        <Button text="🔁  Refresh Queue" styleClass="btn-secondary"
+                                onAction="#onRefreshAdmin"/>
+                    </HBox>
+
+                    <!-- Currently serving at this counter -->
+                    <VBox fx:id="currentServingBox" styleClass="serving-box" spacing="8" visible="false">
+                        <Label text="Currently Serving at Your Counter" styleClass="serving-box-title"/>
+                        <Label fx:id="currentTicketLabel"  styleClass="serving-ticket"/>
+                        <Label fx:id="currentPatientLabel" styleClass="serving-patient"/>
+                        <Label fx:id="currentDeptLabel"    styleClass="serving-dept"/>
+                        <HBox spacing="12">
+                            <Button text="✅  Mark as Served" styleClass="btn-success"
+                                    onAction="#onMarkServed"/>
+                            <Button text="⏭️  Skip" styleClass="btn-warning"
+                                    onAction="#onSkip"/>
+                        </HBox>
+                    </VBox>
+
+                    <Separator/>
+                    <Label text="Full Queue (Today)" styleClass="section-title"/>
+                    <TableView fx:id="adminTable" VBox.vgrow="ALWAYS" styleClass="admin-table">
+                        <columns>
+                            <TableColumn fx:id="aTicketCol"   text="Ticket No." prefWidth="130"/>
+                            <TableColumn fx:id="aPatientCol"  text="Patient Name" prefWidth="200"/>
+                            <TableColumn fx:id="aPhoneCol"    text="Phone" prefWidth="140"/>
+                            <TableColumn fx:id="aDeptCol"     text="Department" prefWidth="180"/>
+                            <TableColumn fx:id="aPriorCol"    text="Priority" prefWidth="110"/>
+                            <TableColumn fx:id="aStatusCol"   text="Status" prefWidth="110"/>
+                            <TableColumn fx:id="aCounterCol"  text="Counter" prefWidth="90"/>
+                            <TableColumn fx:id="aIssuedCol"   text="Issued At" prefWidth="160"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,216 @@
+/* ═══════════════════════════════════════════════
+   Hospital QMS – Stylesheet
+   ═══════════════════════════════════════════════ */
+
+/* ── Root ── */
+.root-pane {
+    -fx-background-color: #f0f4f8;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* ── Top Bar ── */
+.top-bar {
+    -fx-background-color: #1a237e;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 8, 0, 0, 3);
+}
+
+.app-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.clock-label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #90caf9;
+    -fx-font-weight: bold;
+}
+
+/* ── Tabs ── */
+.main-tabs {
+    -fx-background-color: transparent;
+    -fx-tab-min-height: 40px;
+}
+
+.main-tabs .tab-header-area .tab {
+    -fx-background-color: #e8eaf6;
+    -fx-padding: 8 20;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3949ab;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.main-tabs .tab:selected {
+    -fx-background-color: #1a237e;
+    -fx-text-fill: white;
+}
+
+.tab-content {
+    -fx-background-color: #f0f4f8;
+}
+
+/* ── Section Titles ── */
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a237e;
+}
+
+.display-section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0d47a1;
+    -fx-padding: 4 0;
+}
+
+/* ── Form ── */
+.form-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #37474f;
+    -fx-font-size: 13px;
+}
+
+.form-input {
+    -fx-background-color: white;
+    -fx-border-color: #90a4ae;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 6 10;
+    -fx-pref-height: 36px;
+}
+
+.form-input:focused {
+    -fx-border-color: #1a237e;
+    -fx-effect: dropshadow(gaussian, rgba(26,35,126,0.2), 4, 0, 0, 0);
+}
+
+/* ── Buttons ── */
+.btn-primary {
+    -fx-background-color: #1a237e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 10 24;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+.btn-primary:hover { -fx-background-color: #283593; }
+
+.btn-secondary {
+    -fx-background-color: #78909c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+.btn-secondary:hover { -fx-background-color: #607d8b; }
+
+.btn-success {
+    -fx-background-color: #2e7d32;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+.btn-success:hover { -fx-background-color: #388e3c; }
+
+.btn-warning {
+    -fx-background-color: #e65100;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+.btn-warning:hover { -fx-background-color: #ef6c00; }
+
+/* ── Ticket preview ── */
+.ticket-box {
+    -fx-background-color: #e8f5e9;
+    -fx-border-color: #2e7d32;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 20;
+    -fx-max-width: 500px;
+}
+
+.ticket-header {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e7d32;
+}
+
+.ticket-number {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a237e;
+}
+
+.ticket-details  { -fx-font-size: 13px; -fx-text-fill: #37474f; }
+.ticket-position { -fx-font-size: 13px; -fx-text-fill: #78909c; -fx-font-style: italic; }
+
+/* ── Stat cards ── */
+.stat-card {
+    -fx-padding: 20 30;
+    -fx-background-radius: 10px;
+    -fx-min-width: 150px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 6, 0, 0, 2);
+}
+
+.stat-waiting  { -fx-background-color: #fff3e0; -fx-border-color: #fb8c00; -fx-border-width: 0 0 4 0; }
+.stat-serving  { -fx-background-color: #e3f2fd; -fx-border-color: #1976d2; -fx-border-width: 0 0 4 0; }
+.stat-served   { -fx-background-color: #e8f5e9; -fx-border-color: #388e3c; -fx-border-width: 0 0 4 0; }
+
+.stat-number { -fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #263238; }
+.stat-label  { -fx-font-size: 13px; -fx-text-fill: #78909c; }
+
+/* ── Currently serving box (admin) ── */
+.serving-box {
+    -fx-background-color: #e3f2fd;
+    -fx-border-color: #1976d2;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 18;
+    -fx-max-width: 600px;
+}
+
+.serving-box-title { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0d47a1; }
+.serving-ticket    { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a237e; }
+.serving-patient   { -fx-font-size: 14px; -fx-text-fill: #263238; }
+.serving-dept      { -fx-font-size: 13px; -fx-text-fill: #546e7a; }
+
+/* ── Tables ── */
+.display-table, .admin-table {
+    -fx-background-color: white;
+    -fx-border-color: #cfd8dc;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.display-table .column-header, .admin-table .column-header {
+    -fx-background-color: #1a237e;
+}
+
+.display-table .column-header .label,
+.admin-table .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* Row colours */
+.row-emergency { -fx-background-color: #ffebee !important; }
+.row-urgent    { -fx-background-color: #fff8e1 !important; }
+.row-normal    { -fx-background-color: transparent; }
+.row-serving   { -fx-background-color: #e3f2fd !important; }
+.row-served    { -fx-background-color: #e8f5e9 !important; }
+.row-skipped   { -fx-background-color: #fafafa !important; -fx-opacity: 0.6; }
+
+.table-row-cell:hover   { -fx-background-color: #e8eaf6 !important; }
+.table-row-cell:selected{ -fx-background-color: #3949ab !important; -fx-text-fill: white; }
